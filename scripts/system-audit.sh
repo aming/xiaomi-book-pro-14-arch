@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Read-only inventory. Run before installing anything and after kernel updates.
 set -eu
-cd -- "$(dirname -- "$0")"
+cd -- "$(dirname -- "$0")/.."
 
 show_file() {
     local value
