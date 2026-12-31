@@ -1,0 +1,16 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux-omarchy
+
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux-omarchy-headers
+
+[Action]
+Description = Rebuilding patched bitland-mifs-wmi for installed kernels...
+When = PostTransaction
+Exec = /usr/local/bin/rebuild-bitland-mifs-wmi --hook

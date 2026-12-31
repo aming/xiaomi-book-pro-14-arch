@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore the Xiaomi TM2424 battery charge limit to 80%%
+After=systemd-modules-load.service systemd-suspend.service systemd-hibernate.service systemd-suspend-then-hibernate.service systemd-hybrid-sleep.service
+ConditionPathExists=!/sys/class/power_supply/BAT0/charge_control_end_threshold
+ConditionPathExists=/etc/systemd/system/multi-user.target.wants/xiaomi-charge-limit.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/modprobe acpi_call
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/xiaomi-charge-limit/charge_limit.py apply
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target suspend-then-hibernate.target hybrid-sleep.target
