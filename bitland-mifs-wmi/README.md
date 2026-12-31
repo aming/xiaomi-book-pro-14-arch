@@ -5,7 +5,7 @@ This local build of `bitland-mifs-wmi` maps the TM2424 firmware's power modes to
 Run these commands from the repository root. Check the board even if the laptop has the same retail name.
 
 ```bash
-./check.sh
+./scripts/system-audit.sh
 ```
 
 The installer checks for vendor `XIAOMI`, board `TM2424` and headers for the running kernel. It also checks whether the running kernel enforces module signature verification for unsigned modules (`module.sig_enforce`, including the `CONFIG_MODULE_SIG_FORCE` default); if so, it exits before changing any files or unloading the driver because the override is unsigned. If a stock kernel already exposes working charge control and all three profiles, you can skip the override.
@@ -17,7 +17,7 @@ On Omarchy with the `linux-omarchy` kernel, install the build tools and matching
 ```bash
 omarchy pkg add base-devel linux-omarchy-headers
 ./bitland-mifs-wmi/build-and-install.sh
-./check.sh
+./scripts/system-audit.sh
 ```
 
 The installer uses sudo to copy the source and Makefile into `/usr/src/bitland-mifs-wmi/`, install the rebuild helper, compile for installed kernels with headers, and install the pacman hook. It then reloads the driver. If the module is busy, reboot and check again. If loading the new override fails, the installer restores the previous on-disk module selection (removing the override on a first install), runs `depmod`, and reloads the previous driver; it exits nonzero and reports whether that driver was restored. If the previous driver cannot be reloaded, reboot to load the packaged module.
@@ -56,6 +56,6 @@ for module in /usr/lib/modules/*/updates/bitland-mifs-wmi.ko; do
 done
 ```
 
-Reboot and run `./check.sh`. On the reference kernel, the packaged module lives under `kernel/drivers/platform/x86/`.
+Reboot and run `./scripts/system-audit.sh`. On the reference kernel, the packaged module lives under `kernel/drivers/platform/x86/`.
 
-To rebuild the remaining local workarounds after a reinstall, see [Restore and verify workarounds](../README.md#restore-and-verify-workarounds).
+To rebuild the remaining local workarounds after a reinstall, see the [battery charging limit guide](../docs/battery-charge-limit.md).

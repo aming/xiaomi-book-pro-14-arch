@@ -1,12 +1,12 @@
 #!/bin/sh
-# iwlwifi-reload.sh - recover or cycle the Intel Wi-Fi driver.
+# wifi-recovery.sh - recover or cycle the Intel Wi-Fi driver.
 #
 # Usage:
-#   sudo iwlwifi-reload.sh            # recover: no-op if Wi-Fi is up;
-#                                     #          else reset driver + reconnect
-#   sudo iwlwifi-reload.sh recover    # same as above
-#   sudo iwlwifi-reload.sh pre        # systemd-sleep pre-suspend action
-#   sudo iwlwifi-reload.sh post       # systemd-sleep post-resume action
+#   sudo wifi-recovery.sh            # recover: no-op if Wi-Fi is up;
+#                                    #          else reset driver + reconnect
+#   sudo wifi-recovery.sh recover    # same as above
+#   sudo wifi-recovery.sh pre        # systemd-sleep pre-suspend action
+#   sudo wifi-recovery.sh post       # systemd-sleep post-resume action
 #
 # After a firmware crash ("TOP Fatal error" / "Microcode SW error") the
 # device restarts its own firmware for one to two minutes. Reloading the

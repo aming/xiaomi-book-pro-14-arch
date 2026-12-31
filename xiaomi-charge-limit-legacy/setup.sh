@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+config_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../configs" && pwd)
 
 helper_dir=/usr/local/lib/xiaomi-charge-limit
 package_manifest=$helper_dir/installed-packages
@@ -126,8 +127,8 @@ if [[ "$action" == check ]]; then
 fi
 
 if [[ "$action" == install ]]; then
-  systemd-analyze verify --recursive-errors=no --man=no "./$unit"
-  udevadm verify "./$rule"
+  systemd-analyze verify --recursive-errors=no --man=no "$config_dir/$unit"
+  udevadm verify "$config_dir/$rule"
   install_packages
   if ! modinfo acpi_call >/dev/null 2>&1; then
     echo "acpi_call is missing for $(uname -r). Check dkms status and boot the installed Omarchy kernel." >&2
@@ -141,8 +142,8 @@ case "$action" in
   install)
     # Verify that firmware accepts the limit before enabling automatic writes.
     "${helper[@]}" apply
-    sudo install -m 0644 "$unit" /etc/systemd/system/
-    sudo install -m 0644 "$rule" /etc/udev/rules.d/
+    sudo install -m 0644 "$config_dir/$unit" /etc/systemd/system/
+    sudo install -m 0644 "$config_dir/$rule" /etc/udev/rules.d/
     sudo systemctl daemon-reload
     sudo udevadm control --reload-rules
     sudo systemctl enable "$unit"
