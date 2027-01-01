@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-config_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../configs" && pwd)
+config_dir=$(cd -- ../configs && pwd)
 
 helper_dir=/usr/local/lib/xiaomi-charge-limit
 package_manifest=$helper_dir/installed-packages
